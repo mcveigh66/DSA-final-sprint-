@@ -1,4 +1,3 @@
-
 package com.warehouse;
 
 import java.time.LocalDate;
@@ -33,12 +32,25 @@ public class WarehouseSystemTests {
         Order order3 = new Order(LocalDate.now(), 8, null);
         Order order4 = new Order(LocalDate.now(), 5, null);
 
+        System.out.println(order1.getPriorityLevel());
+        System.out.println(order2.getPriorityLevel());
+        System.out.println(order3.getPriorityLevel());
+        System.out.println(order4.getPriorityLevel());
+        
         bst.insert(order1);
         bst.insert(order2);
         bst.insert(order3);
         bst.insert(order4);
 
         List<Order> result = bst.inorderTraversal();
+        System.out.println("\nBST INORDER TRAVERSAL:");
+
+        for (Order order : result) {
+        System.out.println(order.getPriorityLevel());
+        }
+
+        System.out.println("Highest priority: " + bst.findHighest().getPriorityLevel());
+        System.out.println("Lowest priority: " + bst.findLowest().getPriorityLevel());
 
         assertEquals(4, result.size());
 
@@ -67,12 +79,21 @@ public class WarehouseSystemTests {
 
         List<Product> priceSorted = sorter.sortByPrice(products);
 
+        System.out.println("\nPRODUCTS SORTED BY PRICE:");
+
+        for (Product product : priceSorted) {
+        System.out.println(product.getPrice());
+        }
         assertEquals(25.00, priceSorted.get(0).getPrice(), 0.01);
         assertEquals(75.00, priceSorted.get(1).getPrice(), 0.01);
         assertEquals(1000.00, priceSorted.get(2).getPrice(), 0.01);
 
         List<Product> stockSorted = sorter.sortByStock(products);
+        System.out.println("\nPRODUCTS SORTED BY STOCK:");
 
+        for (Product product : stockSorted) {
+            System.out.println(product.getStock());
+        } 
         assertEquals(5, stockSorted.get(0).getStock());
         assertEquals(10, stockSorted.get(1).getStock());
         assertEquals(20, stockSorted.get(2).getStock());

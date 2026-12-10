@@ -1,4 +1,3 @@
-
 package com.warehouse.ds;
 
 import java.util.ArrayList;
@@ -36,7 +35,6 @@ public class OrderBST {
         if (order.getPriorityLevel() < current.data.getPriorityLevel()) {
             current.left = insertRecursive(current.left, order);
         } else {
-            // Equal and higher priorities go to the right
             current.right = insertRecursive(current.right, order);
         }
 
